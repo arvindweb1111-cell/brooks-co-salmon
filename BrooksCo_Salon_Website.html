@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brooks + Co — Salmon, Idaho</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0A0A0A;
+  --dark:#141414;
+  --gray:#1E1E1E;
+  --gold:#C8A96E;
+  --gold2:#E0C080;
+  --cream:#F8F4EE;
+  --warm:#F0EAE0;
+  --white:#FFFFFF;
+  --muted:#888;
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Jost',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--black);font-family:var(--sans);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--black);padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-family:var(--serif);font-size:22px;color:#fff;text-decoration:none;font-style:italic;letter-spacing:1px}
+.nav-logo small{display:block;font-size:9px;letter-spacing:4px;color:rgba(255,255,255,.35);font-family:var(--sans);font-style:normal;font-weight:500;text-transform:uppercase;margin-top:2px}
+.nav-book{border:1px solid var(--gold);color:var(--gold);padding:8px 18px;font-family:var(--sans);font-size:12px;font-weight:600;text-decoration:none;letter-spacing:2px;text-transform:uppercase;transition:all .3s}
+.nav-book:hover{background:var(--gold);color:var(--black)}
+
+/* HERO */
+.hero{background:var(--black);min-height:100vh;padding:100px 20px 60px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=1200&q=80') center/cover no-repeat;opacity:.25}
+.hero-content{position:relative;z-index:2;text-align:center}
+.hero-pre{font-family:var(--sans);font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:600}
+.hero-title{font-family:var(--serif);font-size:64px;line-height:.9;color:#fff;margin-bottom:16px;font-style:italic;font-weight:600}
+.hero-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px}
+.hero-rule::before,.hero-rule::after{content:'';flex:1;max-width:60px;height:1px;background:rgba(200,169,110,.4)}
+.hero-rule span{color:var(--gold);font-size:14px}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.5);line-height:1.8;max-width:380px;margin:0 auto 32px;font-weight:300;font-style:italic}
+.hero-cta{display:flex;flex-direction:column;gap:12px;max-width:300px;margin:0 auto}
+.btn-primary{background:var(--gold);color:var(--black);padding:15px;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:block;text-align:center;transition:all .3s}
+.btn-primary:hover{background:var(--gold2)}
+.btn-ghost{border:1px solid rgba(255,255,255,.2);color:#fff;padding:13px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:block;text-align:center;transition:all .3s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* PHILOSOPHY */
+.philosophy{padding:64px 20px;background:var(--cream);text-align:center}
+.phi-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:600}
+.phi-title{font-family:var(--serif);font-size:40px;color:var(--black);font-style:italic;line-height:1.1;max-width:500px;margin:0 auto 20px}
+.phi-text{font-size:14px;color:var(--muted);line-height:1.9;max-width:440px;margin:0 auto;font-weight:300}
+.phi-divider{display:flex;align-items:center;gap:12px;justify-content:center;margin:28px 0}
+.phi-divider::before,.phi-divider::after{content:'';flex:1;max-width:40px;height:1px;background:rgba(200,169,110,.4)}
+.phi-divider span{color:var(--gold);font-size:12px}
+.phi-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:0}
+.phi-stat{background:var(--warm);padding:24px 16px;text-align:center}
+.phi-num{font-family:var(--serif);font-size:40px;color:var(--black);display:block;font-weight:600;line-height:1;font-style:italic}
+.phi-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:6px;display:block;font-weight:500}
+
+/* SERVICES */
+.services{padding:64px 20px;background:var(--black)}
+.sec-pre{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:600}
+.sec-title{font-family:var(--serif);font-size:40px;color:#fff;font-style:italic;margin-bottom:40px;line-height:1}
+.svc-list{display:flex;flex-direction:column;gap:1px}
+.svc-item{background:rgba(255,255,255,.04);padding:24px 20px;display:flex;justify-content:space-between;align-items:center;border-left:2px solid transparent;transition:all .3s}
+.svc-item:hover{background:rgba(255,255,255,.07);border-left-color:var(--gold)}
+.svc-name{font-family:var(--serif);font-size:22px;color:#fff;font-style:italic}
+.svc-desc{font-size:12px;color:rgba(255,255,255,.4);margin-top:4px;letter-spacing:.5px}
+.svc-arrow{color:var(--gold);font-size:18px;flex-shrink:0}
+
+/* ABOUT */
+.about{padding:64px 20px;background:var(--warm)}
+.about img{width:100%;height:260px;object-fit:cover;display:block;margin-bottom:32px}
+.about-pre{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:600}
+.about-title{font-family:var(--serif);font-size:36px;color:var(--black);font-style:italic;line-height:1.1;margin-bottom:8px}
+.about-rule{width:28px;height:1px;background:var(--gold);margin:16px 0 20px}
+.about p{color:var(--muted);line-height:1.9;font-size:14px;margin-bottom:14px;font-weight:300}
+
+/* REVIEWS */
+.reviews{padding:64px 20px;background:var(--cream)}
+.rev-header{text-align:center;margin-bottom:32px}
+.rev-num{font-family:var(--serif);font-size:64px;color:var(--black);display:block;line-height:1;font-style:italic}
+.rev-stars{color:var(--gold);font-size:18px;letter-spacing:3px;margin:6px 0}
+.rev-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:500}
+.rev-grid{display:flex;flex-direction:column;gap:12px}
+.rev-card{background:#fff;padding:24px;border-bottom:2px solid var(--gold)}
+.rev-text{font-family:var(--serif);font-size:16px;color:var(--black);line-height:1.8;font-style:italic;margin-bottom:14px}
+.rev-author{font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-weight:600}
+
+/* CONTACT */
+.contact{padding:64px 20px;background:var(--black)}
+.contact-pre{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:600}
+.contact-title{font-family:var(--serif);font-size:36px;color:#fff;font-style:italic;line-height:1.1;margin-bottom:8px}
+.contact-rule{width:28px;height:1px;background:var(--gold);margin:16px 0 20px}
+.contact-text{color:rgba(255,255,255,.45);font-size:14px;line-height:1.8;margin-bottom:28px;font-weight:300}
+.c-item{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.c-dot{width:6px;height:6px;background:var(--gold);flex-shrink:0;border-radius:50%}
+.c-info strong{color:#fff;display:block;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.c-info a,.c-info span{color:rgba(255,255,255,.45);font-size:14px;text-decoration:none}
+.c-info a:hover{color:var(--gold)}
+.social-box{background:rgba(200,169,110,.1);border:1px solid rgba(200,169,110,.2);padding:24px 20px;margin-top:28px;text-align:center}
+.social-title{font-family:var(--serif);font-size:20px;color:#fff;font-style:italic;margin-bottom:8px}
+.social-sub{color:rgba(255,255,255,.4);font-size:13px;margin-bottom:16px;line-height:1.6;font-weight:300}
+.social-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.social-btn{border:1px solid var(--gold);color:var(--gold);padding:10px 20px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .3s}
+.social-btn:hover{background:var(--gold);color:var(--black)}
+
+/* FOOTER */
+footer{background:var(--black);padding:28px 20px;border-top:1px solid rgba(200,169,110,.2);text-align:center}
+.footer-logo{font-family:var(--serif);font-size:22px;color:#fff;font-style:italic}
+.footer-logo span{color:var(--gold)}
+.footer-sub{font-size:10px;color:rgba(255,255,255,.25);margin:5px 0 10px;letter-spacing:3px;text-transform:uppercase}
+.footer-info{color:rgba(255,255,255,.3);font-size:12px;line-height:1.9}
+.footer-info a{color:var(--gold);text-decoration:none}
+
+/* DESKTOP */
+@media(min-width:768px){
+  nav{padding:18px 60px}
+  .hero{padding:120px 60px 80px;text-align:left}
+  .hero-rule{justify-content:flex-start}
+  .hero-sub{margin:0 0 32px}
+  .hero-cta{flex-direction:row;max-width:none}
+  .btn-primary,.btn-ghost{width:auto;display:inline-block;padding-left:32px;padding-right:32px}
+  .philosophy{padding:100px 60px}
+  .phi-stats{grid-template-columns:repeat(4,1fr)}
+  .services{padding:100px 60px}
+  .sec-title{font-size:52px}
+  .about{padding:100px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .about img{height:520px;margin-bottom:0}
+  .reviews{padding:100px 60px}
+  .rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex-direction:unset}
+  .contact{padding:100px 60px}
+  footer{padding:40px 60px;display:flex;justify-content:space-between;align-items:center;text-align:left}
+  .footer-sub{margin:4px 0 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Brooks + Co<small>Salmon, Idaho</small></a>
+  <a href="tel:2087687268" class="nav-book">Book Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-pre">✦ Hair · Barber · Esthetics · Make-up ✦</p>
+    <h1 class="hero-title">Brooks + Co</h1>
+    <div class="hero-rule"><span>✦</span></div>
+    <p class="hero-sub">"We believe in enhancing your natural beauty — our approach is personalized, ensuring every guest leaves feeling confident and radiant."</p>
+    <div class="hero-cta">
+      <a href="tel:2087687268" class="btn-primary">📞 (208) 768-7268</a>
+      <a href="#contact" class="btn-ghost">Find Us →</a>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy">
+  <p class="phi-tag">Our Philosophy</p>
+  <h2 class="phi-title">Personalized Beauty for Every Guest</h2>
+  <p class="phi-text">At Brooks + Co, we take the time to understand your unique style and needs. Every service is tailored to you — because you deserve to feel your most confident and radiant self.</p>
+  <div class="phi-divider"><span>✦</span></div>
+  <div class="phi-stats">
+    <div class="phi-stat"><span class="phi-num">5.0★</span><span class="phi-label">Star Rating</span></div>
+    <div class="phi-stat"><span class="phi-num">756</span><span class="phi-label">Facebook Fans</span></div>
+    <div class="phi-stat"><span class="phi-num">✅</span><span class="phi-label">Licensed Stylists</span></div>
+    <div class="phi-stat"><span class="phi-num">🏔️</span><span class="phi-label">Salmon, Idaho</span></div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <p class="sec-pre">What We Offer</p>
+  <h2 class="sec-title">Our Services</h2>
+  <div class="svc-list">
+    <div class="svc-item"><div><div class="svc-name">Hair Services</div><div class="svc-desc">Cuts · Colour · Highlights · Treatments · Perms</div></div><span class="svc-arrow">→</span></div>
+    <div class="svc-item"><div><div class="svc-name">Barber Services</div><div class="svc-desc">Men's cuts · Beard trims · Classic grooming</div></div><span class="svc-arrow">→</span></div>
+    <div class="svc-item"><div><div class="svc-name">Esthetics</div><div class="svc-desc">Skin care · Facials · Waxing · Brow services</div></div><span class="svc-arrow">→</span></div>
+    <div class="svc-item"><div><div class="svc-name">Make-up</div><div class="svc-desc">Special occasions · Weddings · Events · Lessons</div></div><span class="svc-arrow">→</span></div>
+    <div class="svc-item"><div><div class="svc-name">Children's Services</div><div class="svc-desc">Gentle, patient and professional for all ages</div></div><span class="svc-arrow">→</span></div>
+    <div class="svc-item"><div><div class="svc-name">Smoothing Treatments</div><div class="svc-desc">Reduce styling time · Lasts up to 4 months</div></div><span class="svc-arrow">→</span></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=800&q=80" alt="Brooks + Co Salon">
+  <div>
+    <p class="about-pre">About Us</p>
+    <h2 class="about-title">Where Natural Beauty Meets Personalized Care</h2>
+    <div class="about-rule"></div>
+    <p>Brooks + Co is Salmon's boutique hair and beauty studio — a place where every guest is treated as an individual. We're not about cookie-cutter looks; we're about finding what works for you and making you feel truly beautiful.</p>
+    <p>Our team of skilled stylists, barbers, estheticians and make-up artists work together to offer a complete beauty experience in the heart of Salmon, Idaho. From a quick trim to a full transformation — we've got you covered.</p>
+    <p>Follow us on Instagram and Facebook to see our latest work and stay up to date with availability!</p>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="rev-header">
+    <span class="rev-num">5.0</span>
+    <div class="rev-stars">★★★★★</div>
+    <div class="rev-label">Perfect Rating · Every Review</div>
+  </div>
+  <div class="rev-grid">
+    <div class="rev-card">
+      <p class="rev-text">"Brooks + Co is the best salon in Salmon. Personalized, professional and always perfect results. I wouldn't go anywhere else!"</p>
+      <div class="rev-author">Verified Customer · Salmon, Idaho</div>
+    </div>
+    <div class="rev-card">
+      <p class="rev-text">"Such a beautiful and professional studio. The team really takes the time to listen to what you want and deliver exactly that. Highly recommend!"</p>
+      <div class="rev-author">Google Review · Salmon, Idaho</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <p class="contact-pre">Get In Touch</p>
+  <h2 class="contact-title">Book Your Appointment</h2>
+  <div class="contact-rule"></div>
+  <p class="contact-text">Call or message us to book your appointment. You can also follow us on Instagram and Facebook to see our latest work and check availability.</p>
+  <div class="c-item"><div class="c-dot"></div><div class="c-info"><strong>Phone</strong><a href="tel:2087687268">(208) 768-7268</a></div></div>
+  <div class="c-item"><div class="c-dot"></div><div class="c-info"><strong>Address</strong><span>404 Main St, Salmon, ID 83467</span></div></div>
+  <div class="c-item"><div class="c-dot"></div><div class="c-info"><strong>Cancellations</strong><span>Please cancel at least 24 hours before your appointment</span></div></div>
+  <div class="social-box">
+    <div class="social-title">Follow Our Work ✦</div>
+    <div class="social-sub">See our latest styles, transformations and availability on Instagram and Facebook</div>
+    <div class="social-links">
+      <a href="https://www.instagram.com/brooksandco.studio/" target="_blank" class="social-btn">📸 Instagram</a>
+      <a href="https://www.facebook.com/p/Brooks-Co-Salon-100088300579175/" target="_blank" class="social-btn">📘 Facebook</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">Brooks <span>+ Co</span></div>
+    <div class="footer-sub">Salmon, Idaho · Hair · Barber · Esthetics · Make-up</div>
+  </div>
+  <div class="footer-info">
+    <a href="tel:2087687268">(208) 768-7268</a>
+    404 Main St, Salmon, ID 83467
+  </div>
+</footer>
+</body>
+</html>
